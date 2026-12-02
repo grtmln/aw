@@ -54,6 +54,7 @@ h2{font:800 clamp(2.2rem,6vw,4.6rem)/.98 var(--d);letter-spacing:-.03em;margin:0
 .bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--foam);transition:background .25s}
 .lineup li:hover .bar i{background:var(--amber)}
 @media(max-width:600px){.lineup li{grid-template-columns:1fr;gap:.6rem}.lineup .tm{text-align:left}}
+.bl{filter:blur(6px);user-select:none}span.bl{display:inline-block}
 .tk{filter:blur(9px);user-select:none;pointer-events:none}
 .t{display:grid;grid-template-columns:1fr auto auto;gap:1.5rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--line)}
 .t:last-child{border-bottom:1px solid var(--line)}
@@ -137,13 +138,13 @@ footer.rv.rv{transform:translateY(110px)}
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="big" role="img" aria-label="Logo alternatiwave"></div>
 <h1>alternatiwave</h1>
-<p data-i18n="hero.sub">indie párty ~ Kácečko, Bratislava ~ 20. 3. 2027</p>
+<p><span data-i18n="hero.pre">indie párty ~ Kácečko, Bratislava ~ </span><span class="bl" aria-hidden="true" data-i18n="hero.date">20. 3. 2027</span></p>
 <div class="count" id="count" aria-label="Odpočet do akcie" data-i18n-aria="aria.count"></div>
 <a class="btn cta" href="#listky" data-i18n="cta">Vstupenky</a>
 </div>
 
 <section id="o-nas" class="about">
-<h2 data-i18n="about.h">Hudba prichádza vo vlnách</h2>
+<h2 data-i18n="about.h">Hudba prichádza vo vlnách</h2>
 <div>
 <p data-i18n="about.p1">alternatiwave je rezidentná indie párty pre ľudí, ktorí poznajú aj texty skladieb, o ktorých nikto nepočul.</p>
 <p data-i18n="about.p2">Počas koncertov a dj setov prinášame to najlepšie a najnovšie z indie a elektroniky.</p>
@@ -172,11 +173,11 @@ footer.rv.rv{transform:translateY(110px)}
 
 <section id="lineup">
 <h2 class="pre-h" data-i18n="next">Najbližšia párty</h2>
-<p class="when"><a href="https://www.kacecko.sk" target="_blank" rel="noopener">Kácečko</a>, Bratislava ~ <span data-i18n="next.date">20. 3. 2027</span></p>
+<p class="when"><a href="https://www.kacecko.sk" target="_blank" rel="noopener">Kácečko</a>, Bratislava ~ <span class="bl" aria-hidden="true" data-i18n="next.date">20. 3. 2027</span></p>
 <h2>Lineup</h2>
 <ul class="lineup">
 <li><div class="ev"><span class="nm">alternatiwave djs</span><small>dj set</small><div class="bar" aria-hidden="true"><i style="left:0%;width:20.83%"></i></div></div><div class="tm">22:00–23:15</div></li>
-<li><div class="ev"><span class="nm" data-i18n="k">koncert</span><small>live</small><div class="bar" aria-hidden="true"><i style="left:20.83%;width:16.67%"></i></div></div><div class="tm">23:15–00:15</div></li>
+<li><div class="ev"><span class="nm" data-i18n="k">koncert /tba/</span><small>live</small><div class="bar" aria-hidden="true"><i style="left:20.83%;width:16.67%"></i></div></div><div class="tm">23:15–00:15</div></li>
 <li><div class="ev"><span class="nm">alternatiwave djs</span><small>dj set</small><div class="bar" aria-hidden="true"><i style="left:37.5%;width:62.5%"></i></div></div><div class="tm">00:15–04:00</div></li>
 </ul>
 </section>
@@ -209,7 +210,7 @@ function buildGL(cv){try{
  var g=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});if(!g)return null;
  var xi=g.getExtension('WEBGL_debug_renderer_info'),rn=xi?String(g.getParameter(xi.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn))return null;
  function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw 1;return o}
- var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'precision highp float;\nattribute vec2 a;uniform vec2 uSize,uLine;uniform vec3 uM;uniform float uT,uAmp,uMode,uHalf;\nfloat hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vn(vec2 p){vec2 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);\n return mix(mix(hs(i),hs(i+vec2(1.,0.)),u.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),u.x),u.y);}\nfloat h0(float px){float u=px/uSize.x,dy=uLine.y-uM.y,f=uM.z*exp(-dy*dy/33800.),q=(u-.5)/.2,r=(px-uM.x)/(uSize.x*.13);\n float e=.1+exp(-q*q)+f*exp(-r*r)*.9,s=vn(vec2(px*.035,uLine.x*7.3+uT*.35)),s2=vn(vec2(px*.08,uLine.x*3.1-uT*.45));\n return uLine.y-(s*s*1.5+s2*.15)*e*uAmp;}\nvoid main(){float px=a.x*uSize.x;vec2 p;\n float a2=h0(px-3.),a3=h0(px),a4=h0(px+3.);float y=(a2+2.*a3+a4)*.25;\n if(uMode<.5){p=vec2(px,mix(y,uLine.y+3.,a.y));}\n else{float a1=h0(px-6.),a5=h0(px+6.);float ym=(a1+2.*a2+a3)*.25,yp=(a3+2.*a4+a5)*.25;\n  vec2 n=normalize(vec2(-(yp-ym)/6.,1.));p=vec2(px,y)+n*((a.y*2.-1.)*uHalf);}\n gl_Position=vec4(p.x/uSize.x*2.-1.,1.-p.y/uSize.y*2.,0.,1.);}'));
+ var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'precision highp float;\nattribute vec2 a;uniform vec2 uSize,uLine;uniform vec3 uM;uniform float uT,uAmp,uMode,uHalf;\nfloat hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vn(vec2 p){vec2 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);\n return mix(mix(hs(i),hs(i+vec2(1.,0.)),u.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),u.x),u.y);}\nfloat env(float px){float u=px/uSize.x,dy=uLine.y-uM.y,f=uM.z*exp(-dy*dy/33800.),q=(u-.5)/.2,r=(px-uM.x)/(uSize.x*.13);\n return .1+exp(-q*q)+f*exp(-r*r)*.9;}\nfloat h0(float px){float s=vn(vec2(px*.035,uLine.x*7.3+uT*.35)),s2=vn(vec2(px*.08,uLine.x*3.1-uT*.45));\n float v=(pow(s,1.7)*1.6+s2*.12)*env(px)*uAmp,L=.45*uSize.y;\n return uLine.y-L*(1.-exp(-v/L));}\nvoid main(){float px=a.x*uSize.x;vec2 p;\n float d=mix(4.,9.,clamp(env(px),0.,1.));\n float q0=h0(px-4.*d),q1=h0(px-3.*d),q2=h0(px-2.*d),q3=h0(px-d),q4=h0(px),q5=h0(px+d),q6=h0(px+2.*d),q7=h0(px+3.*d),q8=h0(px+4.*d);\n float m3=(q0+2.*q1+3.*q2+4.*q3+3.*q4+2.*q5+q6)/16.,y=(q1+2.*q2+3.*q3+4.*q4+3.*q5+2.*q6+q7)/16.,m5=(q2+2.*q3+3.*q4+4.*q5+3.*q6+2.*q7+q8)/16.;\n if(uMode<.5){p=vec2(px,mix(y,uLine.y+3.,a.y));}\n else{vec2 n=normalize(vec2(-(m5-m3)/(2.*d),1.));p=vec2(px,y)+n*((a.y*2.-1.)*uHalf);}\n gl_Position=vec4(p.x/uSize.x*2.-1.,1.-p.y/uSize.y*2.,0.,1.);}'));
  g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;uniform vec4 uC;void main(){gl_FragColor=uC;}'));
  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw 1;g.useProgram(p);
  var o={g:g,buf:g.createBuffer(),S:0,a:g.getAttribLocation(p,'a')};
@@ -386,12 +387,12 @@ function tick(){var s=Math.max(0,Math.floor((target-Date.now())/1000)),
  box.innerHTML=v.map(function(a){return '<div>'+String(a[0]).padStart(2,'0')+'<small>'+a[1]+'</small></div>'}).join('')}
 tick();setInterval(tick,1000);
 // jazyky SK / EN
-var EN={'nav.tickets':'Tickets','hero.sub':'indie party ~ Kácečko, Bratislava ~ 20 Mar 2027','cta':'Tickets',
- 'about.h':'Music comes in waves',
+var EN={'nav.tickets':'Tickets','hero.pre':'indie party ~ Kácečko, Bratislava ~ ','hero.date':'20 Mar 2027','cta':'Tickets',
+ 'about.h':'Music comes in\u00a0waves',
  'about.p1':'alternatiwave is a resident indie party for people who also know the lyrics of songs nobody has heard of.',
  'about.p2':'Through live shows and dj sets we bring you the best and newest from indie and electronic music.',
  'about.p3':'No mainstream. A tide of alternative with great sound and people on the same wavelength.',
- 'next':'Next party','next.date':'20 Mar 2027','k':'concert','a1':'Artist #1','a2':'Artist #2','d1':'DJ #1','d2':'DJ #2','t.door':'At the door','buy':'Buy',
+ 'next':'Next party','next.date':'20 Mar 2027','k':'concert /tba/','a1':'Artist #1','a2':'Artist #2','d1':'DJ #1','d2':'DJ #2','t.door':'At the door','buy':'Buy',
  'aria.count':'Countdown to the event','aria.poster':'Names and genres','aria.top':'Back to top'};
 var TT={sk:'alternatiwave – indie párty',en:'alternatiwave – indie party'};
 function setLang(l){
