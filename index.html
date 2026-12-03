@@ -118,7 +118,6 @@ header>nav{animation:drop 1.1s cubic-bezier(.2,.8,.2,1) .3s both}
 footer .up .mark{width:100%;color:var(--teal);transition:color .25s,transform .25s}
 footer .up:hover .mark,footer .up:focus-visible .mark{color:#fff;transform:translateY(-4px)}
 .rv.rv{opacity:0;transform:translateY(56px)}
-footer.rv.rv{transform:translateY(110px)}
 @media(prefers-reduced-motion:reduce){header>a,header>nav,.burger{animation:none}.drawer,.drawer a,.burger span{transition:none}}
 </style>
 </head>
@@ -359,15 +358,17 @@ try{(function(){
  if(up)up.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
  if(reduce||!('IntersectionObserver' in window))return;
  function reveal(el,delay){
-  var dist=el.tagName==='FOOTER'?110:el.classList.contains('big')?80:56;
+  var dist=el.classList.contains('big')?80:56;
   if(!el.animate){el.classList.remove('rv');return}
   var an=el.animate([{opacity:0,transform:'translateY('+dist+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:1100,delay:delay*1000,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});
   an.onfinish=function(){el.style.transition='none';el.classList.remove('rv');an.cancel();void el.offsetWidth;el.style.transition=''}}
- var groups=['.hero .big','.hero h1','.hero p','.hero .count','.hero .cta','.about h2','.about p','#lineup h2','.when','.lineup li','#listky h2','.t','footer'],
+ var groups=['.hero .big','.hero h1','.hero p','.hero .count','.hero .cta','.about h2','.about p','#lineup h2','.when','.lineup li','#listky h2','.t'],
  io=new IntersectionObserver(function(es){
   es.filter(function(e){return e.isIntersecting}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left}).forEach(function(e,k){
+   if(e.target.tagName==='FOOTER'){io.unobserve(e.target);[].forEach.call(e.target.children,function(c,i){reveal(c,i*.12)});return}
    if(e.target._p)e.target._p._seen[e.target._i]=true;io.unobserve(e.target);reveal(e.target,Math.min(k*.08,.4)+(e.target.closest('.hero')?.3:0))})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
  groups.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(el){el.classList.add('rv');io.observe(el)})});
+ var ft=document.querySelector('footer');if(ft){[].forEach.call(ft.children,function(c){c.classList.add('rv')});io.observe(ft)}
  window.__arm=function(p){var ls=p.querySelectorAll('.line');p._seen=p._seen||[];[].forEach.call(ls,function(l,i){if(p._seen[i]||l.classList.contains('rv'))return;l._p=p;l._i=i;l.classList.add('rv');io.observe(l)})};
  [].forEach.call(document.querySelectorAll('.poster p'),window.__arm);
 })()}catch(err){}
