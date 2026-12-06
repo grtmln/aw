@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>404 – alternatiwave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04090a;--foam:#eaf4f1;--mute:#8fa9a4;--d:'Syne',system-ui,sans-serif;--b:'DM Sans',system-ui,sans-serif;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--foam);font:400 1.0625rem/1.6 var(--b);overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #f0914a;outline-offset:3px}
+#f{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,5vw,4rem);padding-top:calc(1rem + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
+.brand svg{width:3rem;fill:currentColor;flex:none}
+.brand span{font:700 clamp(1.1rem,2.4vw,1.5rem)/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.045em}
+.lang{font:500 .85rem var(--b);color:#fff;background:none;border:0;padding:0;cursor:pointer}
+.lang:hover{text-decoration:underline;text-underline-offset:6px}
+main{position:relative;z-index:2;height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:5rem 1rem 4rem}
+h1{margin:0;font:800 clamp(7rem,30vw,26rem)/.85 var(--d);letter-spacing:-.04em;color:#fff;mix-blend-mode:difference;user-select:none}
+h2{margin:1.2rem 0 .4rem;font:800 clamp(1.5rem,4vw,2.8rem)/1.1 var(--d);letter-spacing:-.03em}
+p{margin:0;color:var(--mute);max-width:34ch}
+.btn{display:inline-block;margin-top:2rem;padding:1rem 2rem;border-radius:999px;background:rgba(234,244,241,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--foam);font-weight:500;text-decoration:none;transition:background .25s}
+.btn::before{content:"\2190";display:inline-block;margin-right:.6rem;transition:transform .25s}
+.btn:hover{background:rgba(234,244,241,.18)}.btn:hover::before{transform:translateX(-3px)}
+small{position:fixed;left:0;right:0;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:2;text-align:center;color:var(--mute);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="f" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="/" aria-label="alternatiwave"><svg viewBox="0 0 155 74" aria-hidden="true"><polygon points="0,74 28,0 43,0 63.5,54.2 84,0 99,0 119.5,54.2 140,0 155,0 127,74 112,74 91.5,19.8 71,74 56,74 35.5,19.8 15,74"/></svg><span>alternatiwave</span></a>
+<button class="lang" type="button" data-lang aria-label="Switch to English">EN</button>
+</header>
+<main>
+<h1 class="rv">404</h1>
+<h2 class="rv" data-i18n="t">Táto vlna sa stratila</h2>
+<p class="rv" data-i18n="p">Stránka, ktorú hľadáš, neexistuje alebo sa presunula.</p>
+<a class="btn rv" href="/" data-i18n="b">Späť na úvod</a>
+</main>
+<small>© alternatiwave, all nights reserved</small>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,lang='sk',
+EN={t:'This wave got lost',p:"The page you're looking for doesn't exist or has moved.",b:'Back home'};
+function setLang(l){lang=l==='en'?'en':'sk';document.documentElement.lang=lang;
+ [].forEach.call(document.querySelectorAll('[data-i18n]'),function(e){if(e.dataset.sk===undefined)e.dataset.sk=e.textContent;e.textContent=lang==='en'?EN[e.dataset.i18n]:e.dataset.sk});
+ var b=document.querySelector('[data-lang]');b.textContent=lang==='sk'?'EN':'SK';b.setAttribute('aria-label',lang==='sk'?'Switch to English':'Prepnúť na slovenčinu');
+ try{localStorage.setItem('aw-lang',lang)}catch(e){}}
+document.querySelector('[data-lang]').addEventListener('click',function(){setLang(lang==='sk'?'en':'sk')});
+try{if(localStorage.getItem('aw-lang')==='en')setLang('en')}catch(e){}
+// vlnky
+var c=document.getElementById('f'),x=c.getContext('2d'),W=0,H=0,dpr=1,t=0,last=performance.now(),mx=0,my=0,sx=0,sy=0,tp=0,sp=0,run=true;
+function size(){W=c.clientWidth;H=c.clientHeight;dpr=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0)}
+function hs(a,b){var s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
+function vn(px,py){var xi=Math.floor(px),yi=Math.floor(py),xf=px-xi,yf=py-yi,u=xf*xf*xf*(xf*(xf*6-15)+10),v=yf*yf*yf*(yf*(yf*6-15)+10);
+ return (hs(xi,yi)*(1-u)+hs(xi+1,yi)*u)*(1-v)+(hs(xi,yi+1)*(1-u)+hs(xi+1,yi+1)*u)*v}
+function frame(now){
+ var dt=Math.min(50,now-last);last=now;
+ if(!reduce){t+=dt/1000*.6;sx+=(mx-sx)*(1-Math.exp(-dt/140));sy+=(my-sy)*(1-Math.exp(-dt/140));sp+=(tp-sp)*(1-Math.exp(-dt/260))}
+ x.clearRect(0,0,W,H);
+ var n=Math.min(38,Math.round(H/20)),st=W>1500?12:8,amp=.2*H,j,i,k,pts,ys;
+ x.lineWidth=1.3;x.lineJoin='round';x.fillStyle='#04090a';x.strokeStyle='rgba(234,244,241,.5)';
+ for(j=0;j<n;j++){
+  var y0=.1*H+.86*H*j/(n-1),dy=y0-sy,f=sp*Math.exp(-dy*dy/33800);ys=[];
+  for(i=0;i<=W+st;i+=st){var u=i/W,q=(u-.5)/.22,r=(i-sx)/(W*.13),e=.1+Math.exp(-q*q)+f*Math.exp(-r*r)*.9,s=vn(i*.03,j*7.3+t*.35);ys.push(y0-Math.pow(s,1.7)*1.6*e*amp)}
+  pts=[];for(k=0;k<ys.length;k++){var a=ys[Math.max(0,k-2)],b=ys[Math.max(0,k-1)],cc=ys[k],d=ys[Math.min(ys.length-1,k+1)],g=ys[Math.min(ys.length-1,k+2)];pts.push([k*st,(a+2*b+3*cc+2*d+g)/9])}
+  var line=new Path2D();line.moveTo(pts[0][0],pts[0][1]);
+  for(k=1;k<pts.length-1;k++)line.quadraticCurveTo(pts[k][0],pts[k][1],(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2);
+  line.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
+  var fl=new Path2D(line);fl.lineTo(W+st,y0+3);fl.lineTo(0,y0+3);fl.closePath();x.fill(fl);x.stroke(line)}
+ if(!reduce&&run&&!document.hidden)requestAnimationFrame(frame)}
+size();addEventListener('resize',function(){size();if(reduce)frame(performance.now())});
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(sp<.02){sx=mx;sy=my}tp=1});
+document.addEventListener('pointerleave',function(){tp=0});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduce){last=performance.now();requestAnimationFrame(frame)}});
+requestAnimationFrame(frame);
+// vysunutie obsahu
+if(!reduce&&document.documentElement.animate)[].forEach.call(document.querySelectorAll('.rv'),function(el,i){
+ el.style.opacity=0;var an=el.animate([{opacity:0,transform:'translateY(48px)'},{opacity:1,transform:'translateY(0)'}],{duration:1100,delay:200+i*130,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});
+ an.onfinish=function(){el.style.opacity='';an.cancel()}});
+})();
+</script>
+</body>
+</html>
